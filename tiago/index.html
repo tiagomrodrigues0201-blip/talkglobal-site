@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Recomendações e projetos de Tiago Monteiro, criador brasileiro na Tailândia.">
+<title>Tiago Monteiro | Viagens e trabalho remoto</title>
+<style>
+:root{color-scheme:light;--ink:#15372d;--paper:#f9f6ee;--accent:#ffe393;--border:#d9ddd1}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}header{background:#15372d;color:#fff;padding:3.5rem max(1.25rem,calc((100vw - 56rem)/2)) 3rem}header p{max-width:32rem}h1{font-size:clamp(3rem,10vw,6.5rem);letter-spacing:-.07em;line-height:.91;margin:.4rem 0 1.25rem}h2{line-height:1.18}nav{display:flex;gap:1rem;flex-wrap:wrap}a{color:inherit;text-underline-offset:.19em}main,footer{max-width:58.5rem;margin:auto;padding:1.25rem}section{margin:1rem 0 2rem}.feature{padding:1.5rem;background:var(--accent);border-radius:1.25rem}.button{display:inline-block;background:var(--ink);color:white;padding:.75rem 1rem;border-radius:.65rem}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.75rem}.cards article{padding:1rem;border:1px solid var(--border);border-radius:1rem;background:#fff}.cards h3{margin:.1rem 0 .4rem}.cards p{margin:.25rem 0}.disclosure{font-size:.9rem}footer{border-top:1px solid var(--border);padding-bottom:3rem}button{font:inherit;padding:.5rem .8rem;color:inherit;border:1px solid currentColor;border-radius:.5rem;background:transparent;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #e27934;outline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+<p>Viagens • trabalho remoto • vida no exterior</p>
+<h1>Tiago Monteiro</h1>
+<p>Sou brasileiro e moro na Tailândia. Compartilho minhas experiências de viagem, voluntariado e trabalho remoto.</p>
+<nav aria-label="Perfis"><a href="https://www.instagram.com/tiagomonteiro.r/">Instagram</a><a href="https://www.youtube.com/@bah.viajou">YouTube</a></nav>
+</header>
+<main>
+<section class="feature" aria-labelledby="freela"><h2 id="freela">Freela na Vida Real</h2><p>Meu e-book sobre trabalho freelancer. R$ 19,90.</p><a class="button" href="/freela-na-vida-real/">Conhecer o e-book</a></section>
+<section aria-labelledby="viagem"><h2 id="viagem">Para planejar sua viagem</h2>
+<p class="disclosure">Quando um link estiver marcado como afiliado, posso receber comissão pela compra ou reserva. Cada indicação informa se é uma experiência minha ou uma opção para comparar.</p>
+<div class="cards" id="recommendations">
+<article data-category="transporte"><h3>Passagens e transportes</h3><p>Compare horários, ponto de embarque e bagagem em cada trecho.</p></article>
+<article data-category="passeios"><h3>Passeios e experiências</h3><p>Confira o que está incluído, o idioma do guia e a política de cancelamento.</p></article>
+<article data-category="hospedagem"><h3>Hotéis e hospedagens</h3><p>Confira a localização e o custo total, incluindo taxas.</p></article>
+<article data-category="internet"><h3>Internet internacional</h3><p>Confira cobertura, franquia de dados e compatibilidade com eSIM.</p></article>
+<article data-category="voluntariado"><h3>Voluntariado</h3><p>Leia as avaliações recentes e alinhe horários e contrapartidas antes de confirmar.</p></article>
+<article data-category="equipamentos"><h3>Equipamentos</h3><p>Considere peso, autonomia e compatibilidade dos acessórios.</p></article>
+<article data-category="servicos"><h3>Serviços para viajantes</h3><p>Confira câmbio, tarifas e cobertura conforme o destino.</p></article>
+</div></section>
+<section aria-labelledby="parcerias"><h2 id="parcerias">Parcerias comerciais</h2><p>Produzo vídeos verticais sobre viagens, experiências e trabalho remoto. Para propor conteúdo para a sua marca, fale comigo pelo Instagram.</p><a href="https://www.instagram.com/tiagomonteiro.r/">Enviar uma mensagem no Instagram</a></section>
+</main>
+<footer><details><summary>Privacidade e medição de cliques</summary><p>Se você permitir, o Google Analytics recebe eventos de clique com a plataforma, a recomendação e o código da publicação que trouxe você até aqui. Links afiliados podem ser medidos pela plataforma de destino conforme as regras dela.</p><button type="button" id="consent" aria-pressed="false">Permitir medição</button></details></footer>
+<script>
+(() => {
+  // Insert confirmed platform-issued links here. Keep their URLs intact.
+  const recommendations = []
+  const publicationIds = new Set(['ig-bio', 'ig-bangkok', 'ig-krabi', 'ig-ao-nang', 'ig-phi-phi', 'ig-phuket', 'ig-transporte', 'ig-hospedagem', 'ig-voluntariado', 'ig-freela', 'ig-esim', 'ig-equipamentos'])
+  const key = 'tiago-analytics'
+  const measurementId = 'G-LD69N93XPX'
+  const rawSource = new URLSearchParams(location.search).get('ref')
+  const source = publicationIds.has(rawSource) ? rawSource : 'direto-ou-outra-origem'
+  const consent = document.getElementById('consent')
+  let allowed = false
+  let initialized = false
+  try { allowed = localStorage.getItem(key) === 'yes' } catch {}
+  function applyConsent() {
+    consent.setAttribute('aria-pressed', String(allowed))
+    consent.textContent = allowed ? 'Desativar medição' : 'Permitir medição'
+    window['ga-disable-' + measurementId] = !allowed
+    if (!allowed || initialized) return
+    initialized = true
+    window.dataLayer = window.dataLayer || []
+    window.gtag = function () { window.dataLayer.push(arguments) }
+    window.gtag('js', new Date())
+    window.gtag('config', measurementId, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false })
+    const tag = document.createElement('script')
+    tag.async = true
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId
+    document.head.append(tag)
+  }
+  consent.addEventListener('click', () => {
+    allowed = !allowed
+    try { localStorage.setItem(key, allowed ? 'yes' : 'no') } catch {}
+    applyConsent()
+  })
+  applyConsent()
+  for (const item of recommendations) {
+    const section = [...document.querySelectorAll('[data-category]')].find(section => section.dataset.category === item.category)
+    if (!section) continue
+    let destination
+    try { destination = new URL(item.url) } catch { continue }
+    if (destination.protocol !== 'https:') continue
+    const paragraph = document.createElement('p')
+    const link = document.createElement('a')
+    link.href = destination.href
+    link.rel = 'sponsored nofollow noreferrer'
+    link.textContent = item.title + ' · link afiliado'
+    const context = document.createElement('span')
+    context.textContent = item.firsthand ? ' — Experiência pessoal.' : ' — Opção para comparar.'
+    link.addEventListener('click', () => {
+      if (!allowed || !window.gtag) return
+      window.gtag('event', 'affiliate_click', {
+        affiliate_platform: item.platform,
+        recommendation_id: item.id,
+        publication_id: source,
+        page_location: location.origin + location.pathname,
+        page_referrer: ''
+      })
+    })
+    paragraph.append(link, context)
+    section.append(paragraph)
+  }
+})()
+</script>
+</body>
+</html>
