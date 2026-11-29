@@ -647,8 +647,12 @@ async function download(req, res) {
 
 export default async function handler(req, res) {
   const action = getAction(req);
-  if (mercadoPagoSandbox() && !["mercadopago-checkout", "mercadopago-checkout-status", "download"].includes(action))
-    return json(res, 404, { message: "Rota não encontrada." });
+  if (mercadoPagoSandbox()) {
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    res.setHeader("Cache-Control", "private, no-store, max-age=0");
+    if (!["mercadopago-checkout", "mercadopago-checkout-status", "download"].includes(action))
+      return json(res, 404, { message: "Rota não encontrada." });
+  }
   if (action === "readiness") {
     if (process.env.VERCEL_ENV !== "preview" || req.method !== "GET") return json(res,404,{message:"Rota não encontrada."});
     res.setHeader("Cache-Control","private, no-store");
