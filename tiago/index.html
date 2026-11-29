@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Viagem, vida na Tailândia e trabalho remoto com Tiago Monteiro.">
+<title>Tiago Monteiro | Viagem e trabalho remoto</title>
+<style>
+:root{color-scheme:light;font:16px/1.55 system-ui,sans-serif;color:#172c24;background:#f6f4eb}
+*{box-sizing:border-box}body{margin:0}main{max-width:64rem;margin:auto;padding:clamp(1.25rem,5vw,4rem)}
+header,.ebook,article{padding:clamp(1.2rem,4vw,2.2rem);border-radius:1.25rem}
+header{background:#173d30;color:#fff8e2}h1{font-size:clamp(2.7rem,8vw,5rem);line-height:1;margin:.3em 0}
+h2,h3,p{margin:.25em 0 .65em}header p{max-width:42ch}a{color:inherit}
+.ebook{background:#f6df9f;margin:1.4rem 0}.button{display:inline-block;background:#173d30;color:white;border-radius:.6rem;padding:.65rem 1rem;text-decoration:none;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+article{background:#fffdf7;border:1px solid #dedccc}article a{display:inline-block;margin-top:.4rem}small{display:block}
+footer{margin-top:2rem;border-top:1px solid #dedccc;padding-top:1.25rem}button{font:inherit;cursor:pointer;margin:.3rem;padding:.3rem .55rem}a:focus-visible,button:focus-visible{outline:3px solid #ad5c08;outline-offset:4px}
+</style>
+</head>
+<body><main>
+<header><a href="https://www.instagram.com/tiagomonteiro.r/">@tiagomonteiro.r</a><h1>Tiago Monteiro</h1><p>Viagens pela Tailândia, vida no exterior e o que aprendi trabalhando online.</p></header>
+<section class="ebook" aria-labelledby="ebook"><h2 id="ebook">Freela na Vida Real</h2><p>Meu ebook sobre começar a trabalhar como freelancer.</p><a class="button" href="/freela-na-vida-real/">Conhecer o ebook</a></section>
+<section aria-labelledby="recomendacoes"><h2 id="recomendacoes">Recomendações de viagem</h2>
+<p id="aguardando">As recomendações de reserva e compra serão adicionadas conforme forem verificadas.</p>
+<p id="aviso" hidden>Alguns links podem me render comissão. Cada link desse tipo está identificado.</p>
+<div class="grid">
+<article data-category="transportes"><h3>Passagens e transportes</h3><p>Rotas entre Bangkok, Krabi e as ilhas.</p></article>
+<article data-category="passeios"><h3>Passeios e experiências</h3><p>Ilhas, snorkel e atividades na Tailândia.</p></article>
+<article data-category="hospedagens"><h3>Hotéis e hospedagens</h3><p>Hostels e opções de estadia.</p></article>
+<article data-category="internet"><h3>Internet internacional</h3><p>eSIM e alternativas para se conectar ao chegar.</p></article>
+<article data-category="voluntariado"><h3>Voluntariado</h3><p>Minha experiência de voluntariado em Bangkok.</p></article>
+<article data-category="equipamentos"><h3>Equipamentos</h3><p>Acessórios para gravar e trabalhar em viagem.</p></article>
+<article data-category="servicos"><h3>Serviços para viajantes</h3><p>Ferramentas para organizar uma viagem.</p></article>
+</div></section>
+<footer><h2>Parcerias e UGC</h2><p>Produzo vídeos para hotéis, hostels, agências e marcas de viagem.</p><a href="https://www.instagram.com/tiagomonteiro.r/">Fale comigo pelo Instagram</a>
+<details><summary>Privacidade e medição de cliques</summary><p>Se você permitir, esta página usa o Google Analytics para medir cliques nos links de afiliado por plataforma e origem da publicação. Você pode revogar a escolha aqui.</p><button id="permitir">Permitir medição</button><button id="recusar">Recusar medição</button><small id="preferencia" aria-live="polite"></small></details></footer>
+</main>
+<script>
+const recommendations = [];
+const sourceIds = new Set(['ig-bio','ig-story-bangkok','ig-story-krabi','ig-story-aonang','ig-story-phiphi','ig-story-phuket','ig-story-voluntariado','ig-story-esim','ig-story-equipamentos','ig-story-hospedagem','ig-story-transporte','ig-story-freela','ig-dm']);
+const requestedSource = new URLSearchParams(location.search).get('origem');
+const source = sourceIds.has(requestedSource) ? requestedSource : 'direto';
+const preferenceKey = 'tiago-click-measurement';
+const measurementId = 'G-LD69N93XPX';
+let allowed = false;
+let analyticsStarted = false;
+try { allowed = localStorage.getItem(preferenceKey) === 'yes'; } catch {}
+function startAnalytics() {
+  window['ga-disable-' + measurementId] = !allowed;
+  if (!allowed || analyticsStarted) return;
+  analyticsStarted = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', measurementId, {send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false});
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+  document.head.append(script);
+}
+function setPreference(value) {
+  allowed = value;
+  try { localStorage.setItem(preferenceKey, value ? 'yes' : 'no'); } catch {}
+  document.querySelector('#preferencia').textContent = value ? 'Medição permitida.' : 'Medição desativada.';
+  startAnalytics();
+}
+document.querySelector('#permitir').addEventListener('click', () => setPreference(true));
+document.querySelector('#recusar').addEventListener('click', () => setPreference(false));
+startAnalytics();
+for (const entry of recommendations) {
+  if (!entry.verified || !entry.url.startsWith('https://')) continue;
+  const category = [...document.querySelectorAll('[data-category]')].find(card => card.dataset.category === entry.category);
+  if (!category) continue;
+  const link = document.createElement('a');
+  link.href = entry.url;
+  link.rel = 'sponsored noopener';
+  link.target = '_blank';
+  link.textContent = entry.title;
+  link.addEventListener('click', () => {
+    if (allowed) window.gtag?.('event', 'tiago_affiliate_click', {affiliate_platform: entry.platform, recommendation_id: entry.id, publication_source: source, page_location: location.origin + location.pathname, page_referrer: ''});
+  });
+  const disclosure = document.createElement('small');
+  disclosure.textContent = (entry.used ? 'Experiência pessoal' : 'Alternativa de reserva') + ' · Posso receber comissão.';
+  const row = document.createElement('div');
+  row.append(link, disclosure);
+  category.append(row);
+  document.querySelector('#aviso').hidden = false;
+  document.querySelector('#aguardando').hidden = true;
+}
+</script>
+</body></html>
