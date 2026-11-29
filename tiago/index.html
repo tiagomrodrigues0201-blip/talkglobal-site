@@ -32,7 +32,7 @@
 </div></section>
 <section aria-labelledby="parcerias"><h2 id="parcerias">Parcerias comerciais</h2><p>Produzo vídeos verticais sobre viagens, experiências e trabalho remoto. Para propor conteúdo para a sua marca, fale comigo pelo Instagram.</p><a href="https://www.instagram.com/tiagomonteiro.r/">Enviar uma mensagem no Instagram</a></section>
 </main>
-<footer><details><summary>Privacidade e medição de cliques</summary><p>Se você permitir, o Google Analytics recebe eventos de clique com a plataforma, a recomendação e o código da publicação que trouxe você até aqui. Links afiliados podem ser medidos pela plataforma de destino conforme as regras dela.</p><button type="button" id="consent" aria-pressed="false">Permitir medição</button></details></footer>
+<footer><details><summary>Privacidade e medição de cliques</summary><p>Se você permitir, o Google Analytics recebe eventos de clique com a rede social de origem, o código da publicação, a plataforma afiliada e a recomendação. Você pode desativar a medição neste menu a qualquer momento. Links afiliados podem ser medidos pela plataforma de destino conforme as regras dela.</p><button type="button" id="consent" aria-pressed="false">Permitir medição</button></details></footer>
 <script>
 (() => {
   // Insert confirmed platform-issued links here. Keep their URLs intact.
@@ -87,10 +87,21 @@
     }
   ]
   const publicationIds = new Set(['ig-bio', 'ig-bangkok', 'ig-krabi', 'ig-ao-nang', 'ig-phi-phi', 'ig-phuket', 'ig-chiang-mai', 'ig-transporte', 'ig-hospedagem', 'ig-voluntariado', 'ig-freela', 'ig-esim', 'ig-equipamentos'])
-  const key = 'tiago-analytics'
+  const attributionByNetwork = new Map([
+    ['instagram', new Set(["bio","bangkok-chao-phraya-story-01","krabi-chegada-story-01","ao-nang-conexao-story-01","phuket-terminal-story-01","phi-phi-mergulho-story-01","chiang-mai-comparativo-story-01","bangkok-chao-phraya-direct-01","phi-phi-mergulho-direct-01"])],
+    ['tiktok', new Set(["bangkok-chao-phraya-video-01","krabi-chegada-video-01","ao-nang-conexao-video-01","phuket-terminal-video-01","phi-phi-mergulho-video-01","chiang-mai-comparativo-video-01"])],
+    ['youtube', new Set(["bangkok-chao-phraya-descricao-01","krabi-chegada-descricao-01","ao-nang-conexao-descricao-01","phuket-terminal-descricao-01","phi-phi-mergulho-descricao-01","chiang-mai-comparativo-descricao-01"])]
+  ])
+  const key = 'tiago-analytics-v2'
   const measurementId = 'G-LD69N93XPX'
-  const rawSource = new URLSearchParams(location.search).get('ref')
-  const source = publicationIds.has(rawSource) ? rawSource : 'direto-ou-outra-origem'
+  const params = new URLSearchParams(location.search)
+  const requestedNetwork = params.get('src')
+  const requestedPublication = params.get('ref')
+  const tagged = attributionByNetwork.get(requestedNetwork)?.has(requestedPublication)
+  const legacy = !params.has('src') && publicationIds.has(requestedPublication)
+  const network = tagged ? requestedNetwork : legacy ? 'instagram' : 'sem-identificacao'
+  const publication = tagged ? requestedPublication : legacy ? requestedPublication : 'sem-identificacao'
+  const pageLocation = location.origin + location.pathname
   const consent = document.getElementById('consent')
   let allowed = false
   let initialized = false
@@ -104,7 +115,13 @@
     window.dataLayer = window.dataLayer || []
     window.gtag = function () { window.dataLayer.push(arguments) }
     window.gtag('js', new Date())
-    window.gtag('config', measurementId, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false })
+    window.gtag('config', measurementId, {
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: pageLocation,
+      page_referrer: ''
+    })
     const tag = document.createElement('script')
     tag.async = true
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId
@@ -129,15 +146,20 @@
     link.textContent = item.title + ' · link afiliado'
     const context = document.createElement('span')
     context.textContent = item.firsthand ? ' — Experiência pessoal.' : ' — Opção para comparar.'
-    link.addEventListener('click', () => {
+    function recordClick() {
       if (!allowed || !window.gtag) return
       window.gtag('event', 'affiliate_click', {
         affiliate_platform: item.platform,
         recommendation_id: item.id,
-        publication_id: source,
-        page_location: location.origin + location.pathname,
+        traffic_source: network,
+        publication_id: publication,
+        page_location: pageLocation,
         page_referrer: ''
       })
+    }
+    link.addEventListener('click', recordClick)
+    link.addEventListener('auxclick', event => {
+      if (event.button === 1) recordClick()
     })
     paragraph.append(link, context)
     section.append(paragraph)
