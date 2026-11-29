@@ -1,2 +1,6 @@
 tests/
 .openai/
+
+# Routes already return 410 before filesystem handling.
+/api/translate-video.js
+/api/travel-search.js

@@ -4,7 +4,7 @@ window.TALKGLOBAL_POSTS = [
     "categoria": "Destaque",
     "descricao": "Kagurabachi, Centuria, Gokurakugai e The Bugle Call parecem carregar a energia dos próximos grandes fenômenos do anime.",
     "link": "/blog/o-futuro-dos-animes-ja-esta-sendo-escrito.html",
-    "imagem": "/public/blog/hesidio/artigos/futuro-dos-animes-8jun.png"
+    "imagem": "/public/blog/hesidio/artigos/futuro-dos-animes-8jun.jpg"
   },
   {
     "titulo": "HESIDIO estreia hoje: mangá dark fantasy original abre seu Episódio 1",
@@ -18,6 +18,6 @@ window.TALKGLOBAL_POSTS = [
     "categoria": "Reflexões",
     "descricao": "Um registro oficial sobre memória, identidade e o medo de desaparecer antes da morte.",
     "link": "/blog/hesidio-mundo-esqueceu-memoria-identidade.html",
-    "imagem": "/public/blog/hesidio/artigos/hesidio-mundo-esqueceu.png"
+    "imagem": "/public/blog/hesidio/artigos/hesidio-mundo-esqueceu.jpg"
   }
 ];

@@ -201,7 +201,7 @@ function releasedPage(number) {
 <meta property="og:title" content="EP ${pad(number)} — ${escapeHtml(title)} — HESIDIO">
 <meta property="og:description" content="Leia o EP ${pad(number)} de HESIDIO no arquivo oficial da Temporada I.">
 <meta property="og:url" content="https://talkglobalapp.com/manga/episodios/ep-${number}/">
-<meta property="og:image" content="https://talkglobalapp.com/public/studios/hesidio-poster.png">
+<meta property="og:image" content="https://talkglobalapp.com/public/studios/hesidio-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/public/studios/hesidio-logo-site.png">
 <link rel="stylesheet" href="/assets/hesidio-reader.css">

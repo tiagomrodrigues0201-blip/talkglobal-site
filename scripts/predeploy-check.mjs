@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import { dirname, resolve, sep } from "node:path";
 import { execFileSync } from "node:child_process";
 
@@ -78,6 +78,18 @@ if (insideWorkTree !== "true") {
 const uncommitted = runGit(["status", "--porcelain"]);
 if (uncommitted) {
   fail("Deploy bloqueado com alteracoes locais nao commitadas. Publique apenas commits reproduziveis.");
+}
+
+if (insideWorkTree === "true" && !uncommitted) {
+  const budget = 300_000_000;
+  const trackedFiles = runGit(["ls-files", "-z"]).split("\0").filter(Boolean);
+  const total = trackedFiles.reduce((bytes, file) => {
+    const path = resolve(root, file);
+    return bytes + (existsSync(path) ? statSync(path).size : 0);
+  }, 0);
+  if (total > budget) {
+    fail(`Orçamento de mídia excedido: ${total} bytes para um limite de ${budget}. Veja docs/padrao-midia.md.`);
+  }
 }
 
 for (const file of requiredFiles) {

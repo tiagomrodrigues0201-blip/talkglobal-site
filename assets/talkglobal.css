@@ -4053,7 +4053,7 @@ img { display: block; max-width: 100%; }
   padding: 88px 0;
   background:
     linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.42), rgba(0,0,0,.94)),
-    url("/public/studios/hesidio-poster.png") center 36% / cover fixed;
+    url("/public/studios/hesidio-poster.jpg") center 36% / cover fixed;
 }
 
 .episode-stack a {

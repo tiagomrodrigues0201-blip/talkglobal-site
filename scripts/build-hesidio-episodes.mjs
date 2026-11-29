@@ -130,7 +130,7 @@ function head(title, description, canonical) {
 <meta property="og:title" content="${escapeHtml(title)} — HESIDIO">
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:url" content="https://talkglobalapp.com${canonical}">
-<meta property="og:image" content="https://talkglobalapp.com/public/studios/hesidio-poster.png">
+<meta property="og:image" content="https://talkglobalapp.com/public/studios/hesidio-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/public/studios/hesidio-logo-site.png">
 <link rel="stylesheet" href="/assets/hesidio-reader.css">

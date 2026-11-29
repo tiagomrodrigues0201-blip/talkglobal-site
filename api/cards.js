@@ -9,7 +9,7 @@ const FIRST_GIFT_CARD = {
   rarity: 'Especial',
   release_type: 'weekly_gift',
   week: 1,
-  image_path: '/public/cards/airi_festival_lights.png',
+  image_path: '/public/cards/airi_festival_lights.jpg',
   active: true
 };
 

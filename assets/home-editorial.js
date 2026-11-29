@@ -173,7 +173,7 @@
       "category": "Cultura pop",
       "title": "S Line pode ser o thriller coreano mais insano de 2026",
       "text": "S Line transforma relações escondidas em linhas visíveis e pode se tornar um dos thrillers coreanos mais comentados de 2026.",
-      "image": "https://talkglobalapp.com/public/artigos/covers/s-line-thriller-coreano-mais-insano-2026.png",
+      "image": "https://talkglobalapp.com/public/artigos/covers/s-line-thriller-coreano-mais-insano-2026.jpg",
       "imageAlt": "Capa editorial do thriller coreano S Line",
       "link": "/artigos/s-line-thriller-coreano-mais-insano-2026/",
       "button": "Ler o artigo"
@@ -185,7 +185,7 @@
       "category": "Obras asiáticas",
       "title": "Ling Cage pode ser o sci-fi chinês que o Brasil ainda não descobriu",
       "text": "Ling Cage mistura pós-apocalipse, monstros, sobrevivência e ficção científica em uma das animações chinesas mais ambiciosas dos últimos anos.",
-      "image": "https://talkglobalapp.com/public/artigos/covers/ling-cage-sci-fi-chines-brasil-ainda-nao-descobriu.png",
+      "image": "https://talkglobalapp.com/public/artigos/covers/ling-cage-sci-fi-chines-brasil-ainda-nao-descobriu.jpg",
       "imageAlt": "Capa editorial da animação chinesa Ling Cage",
       "link": "/artigos/ling-cage-sci-fi-chines-brasil-ainda-nao-descobriu/",
       "button": "Ler o artigo"
@@ -197,7 +197,7 @@
       "category": "Artigo · Tiago",
       "title": "Black Torch pode explodir rápido se o público perceber o que está chegando",
       "text": "Black Torch retorna como anime em 2026 e mistura mononoke, ação sobrenatural e estética shonen em uma obra que merece mais atenção agora.",
-      "image": "https://talkglobalapp.com/public/artigos/covers/black-torch-pode-explodir-rapido.png",
+      "image": "https://talkglobalapp.com/public/artigos/covers/black-torch-pode-explodir-rapido.jpg",
       "imageAlt": "Capa editorial de Black Torch com arte real da obra e protagonista em destaque.",
       "link": "/artigos/black-torch-pode-explodir-rapido/",
       "button": "Ler o artigo"
@@ -209,7 +209,7 @@
       "category": "Artigo · Tiago",
       "title": "Daemons of the Shadow Realm merece sair da sombra de Fullmetal Alchemist",
       "text": "Daemons of the Shadow Realm adapta o mangá de Hiromu Arakawa e combina dark fantasy, irmãos separados e criaturas sobrenaturais em uma das grandes apostas de 2026.",
-      "image": "https://talkglobalapp.com/public/artigos/covers/daemons-of-the-shadow-realm-sair-sombra-fullmetal-alchemist.png",
+      "image": "https://talkglobalapp.com/public/artigos/covers/daemons-of-the-shadow-realm-sair-sombra-fullmetal-alchemist.jpg",
       "imageAlt": "Capa editorial de Daemons of the Shadow Realm com capa real da obra e protagonista em destaque.",
       "link": "/artigos/daemons-of-the-shadow-realm-sair-sombra-fullmetal-alchemist/",
       "button": "Ler o artigo"
@@ -221,7 +221,7 @@
       "category": "Artigo · Tiago",
       "title": "Dark Moon mostra como o K-pop pode virar dark fantasy de verdade",
       "text": "Dark Moon: The Blood Altar une HYBE, ENHYPEN, webtoon e anime em uma aposta de fantasia urbana que mistura K-pop, vampiros e fandom global.",
-      "image": "https://talkglobalapp.com/public/artigos/covers/dark-moon-kpop-dark-fantasy.png",
+      "image": "https://talkglobalapp.com/public/artigos/covers/dark-moon-kpop-dark-fantasy.jpg",
       "imageAlt": "Capa editorial de Dark Moon com visual real da obra e personagens em destaque.",
       "link": "/artigos/dark-moon-kpop-dark-fantasy/",
       "button": "Ler o artigo"
@@ -233,7 +233,7 @@
       "category": "Artigo · Tiago",
       "title": "Eleceed pode ser o manhwa de ação que vai furar a bolha em 2026",
       "text": "Eleceed ganha anime em 2026 e combina ação, poderes, humor e carisma em um dos manhwas com maior potencial para alcançar o público de anime.",
-      "image": "https://talkglobalapp.com/public/artigos/covers/eleceed-manhwa-acao-furar-bolha-2026.png",
+      "image": "https://talkglobalapp.com/public/artigos/covers/eleceed-manhwa-acao-furar-bolha-2026.jpg",
       "imageAlt": "Capa editorial de Eleceed com visual real da obra e personagens em destaque.",
       "link": "/artigos/eleceed-manhwa-acao-furar-bolha-2026/",
       "button": "Ler o artigo"
@@ -245,7 +245,7 @@
       "category": "Artigo · Tiago",
       "title": "Link Click é o donghua que já deveria estar muito maior no Brasil",
       "text": "Link Click retorna com nova temporada em 2026 e combina viagem no tempo, drama e suspense em um dos donghuas mais fortes da China.",
-      "image": "https://talkglobalapp.com/public/artigos/covers/link-click-donghua-deveria-estar-maior-brasil.png",
+      "image": "https://talkglobalapp.com/public/artigos/covers/link-click-donghua-deveria-estar-maior-brasil.jpg",
       "imageAlt": "Capa editorial de Link Click com poster real da obra e protagonistas em destaque.",
       "link": "/artigos/link-click-donghua-deveria-estar-maior-brasil/",
       "button": "Ler o artigo"
@@ -257,7 +257,7 @@
       "category": "Artigo · Tiago",
       "title": "Manager Kim transforma um pai comum em uma lenda da ação coreana",
       "text": "Manager Kim adapta um webtoon coreano de ação e mostra como a Coreia transformou o arquétipo do pai comum em thriller explosivo.",
-      "image": "https://talkglobalapp.com/public/artigos/covers/manager-kim-pai-comum-lenda-acao-coreana.png",
+      "image": "https://talkglobalapp.com/public/artigos/covers/manager-kim-pai-comum-lenda-acao-coreana.jpg",
       "imageAlt": "Capa editorial de Manager Kim com imagem real da obra e protagonista em destaque.",
       "link": "/artigos/manager-kim-pai-comum-lenda-acao-coreana/",
       "button": "Ler o artigo"
@@ -269,7 +269,7 @@
       "category": "Artigo · Tiago",
       "title": "Nobody pode ser a animação chinesa que muda a conversa fora da bolha",
       "text": "Nobody se tornou um marco da animação 2D chinesa e mostra por que o mundo deveria prestar mais atenção ao cinema animado da China.",
-      "image": "https://talkglobalapp.com/public/artigos/covers/nobody-animacao-chinesa-muda-conversa.png",
+      "image": "https://talkglobalapp.com/public/artigos/covers/nobody-animacao-chinesa-muda-conversa.jpg",
       "imageAlt": "Capa editorial de Nobody com poster real da obra e personagens em destaque.",
       "link": "/artigos/nobody-animacao-chinesa-muda-conversa/",
       "button": "Ler o artigo"
@@ -281,7 +281,7 @@
       "category": "Artigo · Tiago",
       "title": "Omniscient Reader pode ser o próximo fenômeno global dos animes",
       "text": "Omniscient Reader’s Viewpoint reúne apocalipse, web novel, manhwa e anime anunciado em uma das franquias coreanas com maior potencial global.",
-      "image": "https://talkglobalapp.com/public/artigos/covers/omniscient-reader-proximo-fenomeno-global-animes.png",
+      "image": "https://talkglobalapp.com/public/artigos/covers/omniscient-reader-proximo-fenomeno-global-animes.jpg",
       "imageAlt": "Capa editorial de Omniscient Reader com imagem real da obra e protagonista em destaque.",
       "link": "/artigos/omniscient-reader-proximo-fenomeno-global-animes/",
       "button": "Ler o artigo"
@@ -293,7 +293,7 @@
       "category": "Artigo · Tiago",
       "title": "The East Palace pode ser o dark fantasy coreano que vai chamar atenção",
       "text": "The East Palace aposta em fantasmas, palácio amaldiçoado e fantasia histórica coreana para se tornar um dos dark fantasies asiáticos mais promissores.",
-      "image": "https://talkglobalapp.com/public/artigos/covers/the-east-palace-dark-fantasy-coreano-chamar-atencao.png",
+      "image": "https://talkglobalapp.com/public/artigos/covers/the-east-palace-dark-fantasy-coreano-chamar-atencao.jpg",
       "imageAlt": "Capa editorial de The East Palace com poster real da obra e elenco em destaque.",
       "link": "/artigos/the-east-palace-dark-fantasy-coreano-chamar-atencao/",
       "button": "Ler o artigo"
@@ -305,7 +305,7 @@
       "category": "Artigo · Tiago",
       "title": "The Vermilion Mask é a fantasia de máscaras que pode pegar muita gente de surpresa",
       "text": "The Vermilion Mask ganha anime em 2026 e aposta em máscaras de poder, culpa e redenção em uma fantasia de ação com visual muito forte.",
-      "image": "https://talkglobalapp.com/public/artigos/covers/the-vermilion-mask-fantasia-mascaras-surpresa.png",
+      "image": "https://talkglobalapp.com/public/artigos/covers/the-vermilion-mask-fantasia-mascaras-surpresa.jpg",
       "imageAlt": "Capa editorial de The Vermilion Mask com arte real da obra e protagonista em destaque.",
       "link": "/artigos/the-vermilion-mask-fantasia-mascaras-surpresa/",
       "button": "Ler o artigo"
@@ -317,7 +317,7 @@
       "category": "Artigo · Tiago",
       "title": "Tomb Raider King pode transformar relíquias e regressão em hype coreano",
       "text": "Tomb Raider King ganha animação em 2026 e mistura tumbas divinas, relíquias poderosas e regressão temporal em uma fantasia coreana de alto potencial.",
-      "image": "https://talkglobalapp.com/public/artigos/covers/tomb-raider-king-reliquias-regressao-hype-coreano.png",
+      "image": "https://talkglobalapp.com/public/artigos/covers/tomb-raider-king-reliquias-regressao-hype-coreano.jpg",
       "imageAlt": "Capa editorial de Tomb Raider King com capa real da obra e protagonista em destaque.",
       "link": "/artigos/tomb-raider-king-reliquias-regressao-hype-coreano/",
       "button": "Ler o artigo"
@@ -329,7 +329,7 @@
       "category": "Artigo · Tiago",
       "title": "Veil of Shadows mostra que a fantasia chinesa ainda está sendo subestimada",
       "text": "Veil of Shadows mistura wuxia, romance, nove-caudas e fantasia chinesa em uma série visualmente forte que merece atenção fora da bolha.",
-      "image": "https://talkglobalapp.com/public/artigos/covers/veil-of-shadows-fantasia-chinesa-subestimada.png",
+      "image": "https://talkglobalapp.com/public/artigos/covers/veil-of-shadows-fantasia-chinesa-subestimada.jpg",
       "imageAlt": "Capa editorial de Veil of Shadows com poster real da obra e elenco em destaque.",
       "link": "/artigos/veil-of-shadows-fantasia-chinesa-subestimada/",
       "button": "Ler o artigo"
@@ -341,7 +341,7 @@
       "category": "Artigo · Tiago",
       "title": "Who Made Me a Princess prova que donghua e manhwa já estão cruzando fronteiras",
       "text": "Who Made Me a Princess adapta uma web novel coreana em animação chinesa e mostra como manhwa, donghua e anime estão se misturando no mercado global.",
-      "image": "https://talkglobalapp.com/public/artigos/covers/who-made-me-a-princess-donghua-manhwa-fronteiras.png",
+      "image": "https://talkglobalapp.com/public/artigos/covers/who-made-me-a-princess-donghua-manhwa-fronteiras.jpg",
       "imageAlt": "Capa editorial de Who Made Me a Princess com visual real da obra e protagonista em destaque.",
       "link": "/artigos/who-made-me-a-princess-donghua-manhwa-fronteiras/",
       "button": "Ler o artigo"
@@ -353,7 +353,7 @@
       "category": "Artigo · Tiago",
       "title": "Pick Me Up pode ser o próximo grande fenômeno coreano",
       "text": "Pick Me Up começou a chamar atenção entre fãs de manhwa por sua premissa intensa, visual forte e enorme potencial de crescimento global.",
-      "image": "https://talkglobalapp.com/public/artigos/covers/pick-me-up-proximo-grande-fenomeno-coreano.png",
+      "image": "https://talkglobalapp.com/public/artigos/covers/pick-me-up-proximo-grande-fenomeno-coreano.jpg",
       "imageAlt": "Arte oficial de Pick Me Up com protagonista em destaque, atmosfera escura, interface de gacha ao fundo e composição cinematográfica.",
       "link": "/artigos/pick-me-up-proximo-grande-fenomeno-coreano/",
       "button": "Ler o artigo"
@@ -365,7 +365,7 @@
       "category": "Artigo · Tiago",
       "title": "O Futuro dos Animes Já Está Sendo Escrito",
       "text": "Kagurabachi, Centuria, Gokurakugai e The Bugle Call parecem carregar a energia dos próximos grandes fenômenos do anime.",
-      "image": "https://talkglobalapp.com/public/blog/hesidio/artigos/futuro-dos-animes-8jun.png",
+      "image": "https://talkglobalapp.com/public/blog/hesidio/artigos/futuro-dos-animes-8jun.jpg",
       "imageAlt": "O Futuro dos Animes Já Está Sendo Escrito",
       "link": "/blog/o-futuro-dos-animes-ja-esta-sendo-escrito.html",
       "button": "Ler o artigo"
@@ -377,7 +377,7 @@
       "category": "Artigo · Tiago",
       "title": "HESIDIO: o verdadeiro medo não é morrer",
       "text": "HESIDIO reflete sobre sobrevivência, identidade e o medo de continuar vivo como algo irreconhecível dentro de um dark fantasy manga psicológico.",
-      "image": "https://talkglobalapp.com/public/blog/hesidio/artigos/hesidio-ren-sobreviver.png",
+      "image": "https://talkglobalapp.com/public/blog/hesidio/artigos/hesidio-ren-sobreviver.jpg",
       "imageAlt": "HESIDIO: o verdadeiro medo não é morrer",
       "link": "/blog/hesidio-verdadeiro-medo-sobreviver-pior.html",
       "button": "Ler o artigo"
@@ -389,7 +389,7 @@
       "category": "Artigo · Tiago",
       "title": "HESIDIO: Zenkai e o sofrimento inevitável da humanidade",
       "text": "Um artigo oficial de HESIDIO sobre Zenkai, sofrimento humano e o horror filosófico de uma compaixão que se torna ameaça.",
-      "image": "https://talkglobalapp.com/public/blog/hesidio/artigos/hesidio-zenkai.png",
+      "image": "https://talkglobalapp.com/public/blog/hesidio/artigos/hesidio-zenkai.jpg",
       "imageAlt": "HESIDIO: Zenkai e o sofrimento inevitável da humanidade",
       "link": "/blog/hesidio-zenkai-sofrimento-inevitavel-humanidade.html",
       "button": "Ler o artigo"
@@ -401,7 +401,7 @@
       "category": "Artigo · Tiago",
       "title": "HESIDIO: os dois querem salvar o mundo. Esse é o problema",
       "text": "HESIDIO transforma salvação em conflito filosófico: quando duas vontades querem salvar o mundo, o dark fantasy manga pergunta qual humanidade sobreviverá.",
-      "image": "https://talkglobalapp.com/public/blog/hesidio/artigos/hesidio-ren-zenkai.png",
+      "image": "https://talkglobalapp.com/public/blog/hesidio/artigos/hesidio-ren-zenkai.jpg",
       "imageAlt": "HESIDIO: os dois querem salvar o mundo. Esse é o problema",
       "link": "/blog/hesidio-dois-querem-salvar-o-mundo.html",
       "button": "Ler o artigo"
@@ -413,7 +413,7 @@
       "category": "Artigo · Tiago",
       "title": "HESIDIO: Ren Hazama e a pergunta que ninguém deveria fazer",
       "text": "Uma reflexão oficial de HESIDIO sobre Ren Hazama, culpa, escolha e o peso moral de salvar alguém em um dark fantasy manga existencial.",
-      "image": "https://talkglobalapp.com/public/blog/hesidio/artigos/hesidio-ren-pensando.png",
+      "image": "https://talkglobalapp.com/public/blog/hesidio/artigos/hesidio-ren-pensando.jpg",
       "imageAlt": "HESIDIO: Ren Hazama e a pergunta que ninguém deveria fazer",
       "link": "/blog/hesidio-ren-hazama-escolha-salvar.html",
       "button": "Ler o artigo"
@@ -425,7 +425,7 @@
       "category": "Artigo · Tiago",
       "title": "HESIDIO: quando o mundo começa a esquecer a si mesmo",
       "text": "Em HESIDIO, memória, identidade e horror existencial se tornam o centro de um dark fantasy manga sobre o medo de desaparecer antes da morte.",
-      "image": "https://talkglobalapp.com/public/blog/hesidio/artigos/hesidio-mundo-esqueceu.png",
+      "image": "https://talkglobalapp.com/public/blog/hesidio/artigos/hesidio-mundo-esqueceu.jpg",
       "imageAlt": "HESIDIO: quando o mundo começa a esquecer a si mesmo",
       "link": "/blog/hesidio-mundo-esqueceu-memoria-identidade.html",
       "button": "Ler o artigo"
@@ -437,7 +437,7 @@
       "category": "Artigo · Tiago",
       "title": "HESIDIO estreia hoje: mangá dark fantasy original abre seu Episódio 1",
       "text": "HESIDIO, original dark fantasy seinen manga da TalkGlobal Studios, estreia hoje à meia-noite com seu Episódio 1 online em um lançamento cercado por ruínas, trauma e mistério.",
-      "image": "https://talkglobalapp.com/public/blog/hesidio/hesidio-ren-vs-zenkai-launch.png",
+      "image": "https://talkglobalapp.com/public/blog/hesidio/hesidio-ren-vs-zenkai-launch.jpg",
       "imageAlt": "HESIDIO estreia hoje: mangá dark fantasy original abre seu Episódio 1",
       "link": "/blog/hesidio-manga-dark-fantasy-lancamento-episodio-1.html",
       "button": "Ler o artigo"

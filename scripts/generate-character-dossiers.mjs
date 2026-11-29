@@ -282,7 +282,7 @@ const renderIndex = () => `<!DOCTYPE html>
 <meta http-equiv="refresh" content="0; url=/hesidio/#personagens">
 <meta property="og:title" content="Personagens | Ponte para HESIDIO">
 <meta property="og:description" content="Acesse os dossiês públicos pela seção oficial de personagens em HESIDIO.">
-<meta property="og:image" content="https://talkglobalapp.com/public/studios/hesidio-poster.png">
+<meta property="og:image" content="https://talkglobalapp.com/public/studios/hesidio-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/public/studios/hesidio-logo-site.png">
 <link rel="stylesheet" href="/assets/talkglobal.css">

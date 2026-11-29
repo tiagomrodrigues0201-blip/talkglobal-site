@@ -24,7 +24,7 @@ window.TALKGLOBAL_PORTFOLIO = {
       title: "Capa com presença de marca",
       description: "Arte vertical criada para reforçar posicionamento, tema e impacto visual antes da abertura do vídeo.",
       context: "A capa usa contraste, imagem principal e texto objetivo para melhorar clique e retenção em conteúdos curtos.",
-      image: "/assets/portfolio/ready/capa-reel-03.png",
+      image: "/assets/portfolio/ready/capa-reel-03.webp",
       alt: "Capa de reel com identidade visual marcante",
       featured: true
     },
@@ -33,7 +33,7 @@ window.TALKGLOBAL_PORTFOLIO = {
       title: "Capa para vender o clique",
       description: "Miniatura vertical com linguagem comercial, pensada para destacar oferta, tema ou lançamento.",
       context: "O objetivo é tornar o conteúdo reconhecível na grade, com visual premium e mensagem fácil de entender.",
-      image: "/assets/portfolio/ready/capa-reel-04.png",
+      image: "/assets/portfolio/ready/capa-reel-04.webp",
       alt: "Capa de reel promocional",
       featured: false
     }

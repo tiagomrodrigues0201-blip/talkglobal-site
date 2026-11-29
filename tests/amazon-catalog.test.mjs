@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 import assert from "node:assert/strict";
-const source = (await readFile("assets/affiliate-showcase.js","utf8")).replace(/^import .*;\n/gm,"");
+const source = (await readFile("assets/affiliate-showcase.js","utf8")).replace(/^import .*;\r?\n/gm,"");
 const products = JSON.parse(await readFile("data/amazon-products.json","utf8")).products;
 function element(tag) {
   return {tag,children:[],attrs:{},listeners:{},textContent:"",

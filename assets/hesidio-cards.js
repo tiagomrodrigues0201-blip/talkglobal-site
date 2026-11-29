@@ -13,7 +13,7 @@ const DEFAULT_CARDS = [{
   rarity: FIRST_GIFT_RARITY,
   release_type: 'weekly_gift',
   week: FIRST_GIFT_WEEK,
-  image_path: SITE_STATE.getValue ? SITE_STATE.getValue('currentCardImage') : '/public/cards/airi_festival_lights.png',
+  image_path: SITE_STATE.getValue ? SITE_STATE.getValue('currentCardImage') : '/public/cards/airi_festival_lights.jpg',
   description: FIRST_GIFT_DESCRIPTION,
   active: true,
   owned: false,
@@ -119,7 +119,7 @@ function getDownloadName(card) {
 
 function getLiveCardDownloadPath(card) {
   if (card.living_card && card.slug === 'ren_natal') return '/public/cards/ren_natal_live.html';
-  return card.image_path || '/public/cards/airi_festival_lights.png';
+  return card.image_path || '/public/cards/airi_festival_lights.jpg';
 }
 
 function getLiveCardDownloadName(card) {
@@ -130,7 +130,7 @@ function getLiveCardDownloadName(card) {
 function cardMarkup(card) {
   const owned = Boolean(card.owned);
   const living = owned && Boolean(card.living_card);
-  const imagePath = card.image_path || '/public/cards/airi_festival_lights.png';
+  const imagePath = card.image_path || '/public/cards/airi_festival_lights.jpg';
   const stateLabel = owned ? 'Desbloqueada' : 'Bloqueada';
   const wrapperTag = owned ? 'button' : 'article';
   const actionAttrs = owned ? `type="button" data-card-open="${escapeHtml(card.slug)}" aria-label="Abrir carta ${escapeHtml(card.title)}"` : '';
@@ -186,7 +186,7 @@ function openCardModal(slug) {
   const modal = getElement(selectors.modal);
   if (!card || !modal) return;
 
-  const imagePath = card.image_path || '/public/cards/airi_festival_lights.png';
+  const imagePath = card.image_path || '/public/cards/airi_festival_lights.jpg';
   const image = getElement(selectors.modalImage);
   const title = getElement(selectors.modalTitle);
   const character = getElement(selectors.modalCharacter);
