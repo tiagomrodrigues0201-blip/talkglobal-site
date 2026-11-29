@@ -189,6 +189,10 @@
       "dest": "/videos/$1"
     },
     {
+      "src": "/tiago/?",
+      "dest": "/tiago/index.html"
+    },
+    {
       "handle": "filesystem"
     },
     {
