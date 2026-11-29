@@ -215,10 +215,27 @@ async function status(req, res) {
   });
 }
 
+function mercadoPagoSandbox() {
+  return process.env.VERCEL_ENV === "preview" && process.env.FREELA_MP_SANDBOX === "true";
+}
+
 function getMercadoPagoToken() {
+  if (mercadoPagoSandbox()) return process.env.FREELA_MP_TEST_ACCESS_TOKEN || "";
   return process.env.MERCADOPAGO_ACCESS_TOKEN || "";
 }
 
+async function verifySandboxSeller(accessToken) {
+  const sellerId = process.env.FREELA_MP_TEST_SELLER_ID;
+  if (!/^\d+$/.test(sellerId || "") || !accessToken || accessToken === process.env.MERCADOPAGO_ACCESS_TOKEN)
+    throw Error("Missing isolated test seller");
+  const response = await fetch(`${MERCADOPAGO_API_BASE}/users/me`, {
+    headers: { Authorization: `Bearer ${accessToken}` }, signal: AbortSignal.timeout(8000)
+  });
+  if (!response.ok) throw Error("Test seller verification failed");
+  const seller = await response.json();
+  if (String(seller.id) !== sellerId || !seller.tags?.includes("test_user"))
+    throw Error("Credential is not for the configured test seller");
+}
 
 function checkoutReferenceToken(reference) {
   return crypto.createHmac("sha256", getMercadoPagoToken())
@@ -241,9 +258,10 @@ function hasCheckoutReferenceToken(payment, token) {
 }
 
 function isApprovedMercadoPagoCheckout(payment) {
-  // Only genuine, live payments for the exact new-price product can deliver the kit.
+  const sandbox = mercadoPagoSandbox();
   return payment?.status === "approved"
-    && payment?.live_mode === true
+    && payment?.live_mode === !sandbox
+    && (!sandbox || String(payment.collector_id) === process.env.FREELA_MP_TEST_SELLER_ID)
     && String(payment?.currency_id || "").toUpperCase() === "BRL"
     && amountToCents(payment?.transaction_amount) === PIX_AMOUNT_CENTS
     && Boolean(mercadoPagoLanguage(payment))
@@ -270,10 +288,12 @@ async function mercadoPagoCheckout(req, res) {
   catch { return json(res, 400, { message: "Dados de compra inválidos." }); }
   if (![PRODUCT_SLUG, ES_PRODUCT_SLUG].includes(payload?.product)) return json(res, 400, { message: "Produto inválido." });
   const spanish = payload.product === ES_PRODUCT_SLUG;
-  if (spanish && (process.env.FREELA_ES_ENABLED !== "true" || !process.env.FREELA_ES_PRODUCT_OBJECT)) return json(res, 503, { message: "La edición en español no está disponible." });
+  const sandbox = mercadoPagoSandbox();
+  if (spanish && !(sandbox ? process.env.FREELA_MP_TEST_ES_OBJECT : process.env.FREELA_ES_ENABLED === "true" && process.env.FREELA_ES_PRODUCT_OBJECT))
+    return json(res, 503, { message: "La edición en español no está disponible." });
   const productSlug = spanish ? ES_PRODUCT_SLUG : PRODUCT_SLUG;
   // Prevent accidental live charges from automatic Vercel preview deployments.
-  if (process.env.VERCEL_ENV === "preview")
+  if (process.env.VERCEL_ENV === "preview" && !sandbox)
     return json(res, 503, { message: "Checkout indisponível nesta prévia. Use o ambiente de testes autorizado." });
   const accessToken = getMercadoPagoToken();
   if (!accessToken) return json(res, 503, { message: "Mercado Pago ainda não configurado." });
@@ -283,17 +303,22 @@ async function mercadoPagoCheckout(req, res) {
   const externalReference = `${productSlug}:${requestId}`;
   const token = checkoutReferenceToken(externalReference);
   let paymentMethods;
-  try { paymentMethods = await merchantPaymentMethods(accessToken); }
+  try {
+    if (sandbox) await verifySandboxSeller(accessToken);
+    paymentMethods = await merchantPaymentMethods(accessToken);
+  }
   catch { return json(res, 503, { message: "Não foi possível consultar os meios de pagamento. Tente novamente." }); }
   // Never derive a payment return URL from a user-controlled Host header.
-  const siteOrigin = process.env.SITE_URL || (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://talkglobalapp.com");
+  const siteOrigin = sandbox ? `https://${process.env.VERCEL_URL}` : process.env.SITE_URL || "https://talkglobalapp.com";
+  if (sandbox && !/^[a-z0-9][a-z0-9-]*\.vercel\.app$/i.test(process.env.VERCEL_URL || ""))
+    return json(res, 503, { message: "Endereço da prévia de testes indisponível." });
   const destination = new URL(spanish ? `${ES_PATH}mercadopago/` : "/freela-na-vida-real/mercadopago/", siteOrigin);
   destination.searchParams.set("checkout_token", token);
   const notify = new URL("/api/freela-mercadopago-webhook", siteOrigin);
   const preference = {
     items: [{ id: productSlug, title: spanish ? "Freelance en la Vida Real - Ebook + Kit práctico" : PRODUCT_TITLE, quantity: 1, currency_id: "BRL", unit_price: PIX_AMOUNT_CENTS / 100 }],
     external_reference: externalReference,
-    notification_url: notify.toString(),
+    ...(!sandbox && { notification_url: notify.toString() }),
     back_urls: { success: destination.toString(), pending: destination.toString(), failure: destination.toString() },
     payment_methods: paymentMethods,
     auto_return: "approved",
@@ -305,8 +330,9 @@ async function mercadoPagoCheckout(req, res) {
     body: JSON.stringify(preference)
   });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok || !data.init_point) return json(res, 502, { message: "Não foi possível abrir o Mercado Pago." });
-  const redirect = new URL(data.init_point);
+  const checkoutUrl = sandbox ? data.sandbox_init_point : data.init_point;
+  if (!response.ok || !checkoutUrl) return json(res, 502, { message: "Não foi possível abrir o Mercado Pago." });
+  const redirect = new URL(checkoutUrl);
   if (redirect.protocol !== "https:" || !(redirect.hostname === "mercadopago.com.br" || redirect.hostname.endsWith(".mercadopago.com.br") || redirect.hostname.endsWith(".mercadopago.com")))
     return json(res, 502, { message: "Endereço do checkout inválido." });
   const resume = new URL(destination);
@@ -546,15 +572,21 @@ async function mercadoPagoWebhook(req, res) {
 }
 
 async function getSignedProductUrl(license) {
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const sandbox = mercadoPagoSandbox();
+  const supabaseUrl = sandbox ? process.env.FREELA_MP_TEST_STORAGE_URL : process.env.SUPABASE_URL;
+  const serviceRoleKey = sandbox ? process.env.FREELA_MP_TEST_STORAGE_KEY : process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!supabaseUrl || !serviceRoleKey) return { error: "missing_storage_config" };
-  const object = license.language === "es" ? process.env.FREELA_ES_PRODUCT_OBJECT : process.env.FREELA_PRODUCT_OBJECT || DEFAULT_OBJECT;
-  if (!object) return { error: "missing_spanish_product" };
+  if (sandbox && (supabaseUrl === process.env.SUPABASE_URL || serviceRoleKey === process.env.SUPABASE_SERVICE_ROLE_KEY))
+    return { error: "shared_storage_config" };
+  const bucket = sandbox ? process.env.FREELA_MP_TEST_STORAGE_BUCKET : process.env.FREELA_PRODUCT_BUCKET || DEFAULT_BUCKET;
+  const object = sandbox
+    ? (license.language === "es" ? process.env.FREELA_MP_TEST_ES_OBJECT : process.env.FREELA_MP_TEST_PT_OBJECT)
+    : (license.language === "es" ? process.env.FREELA_ES_PRODUCT_OBJECT : process.env.FREELA_PRODUCT_OBJECT || DEFAULT_OBJECT);
+  if (!bucket || !object) return { error: "missing_product" };
   const supabase = createClient(supabaseUrl, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } });
   try {
     const signedUrl = await licensedProductUrl(
-      supabase.storage.from(process.env.FREELA_PRODUCT_BUCKET || DEFAULT_BUCKET),
+      supabase.storage.from(bucket),
       object, license, SIGNED_URL_TTL_SECONDS);
     return { signedUrl };
   } catch {
@@ -571,6 +603,8 @@ async function download(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
   const sessionId = url.searchParams.get("session_id") || "";
   const paymentId = url.searchParams.get("mp_payment_id") || "";
+  if (mercadoPagoSandbox() && (sessionId || !url.searchParams.get("mp_checkout_token")))
+    return json(res, 403, { message: "Pagamento de teste não confirmado para este produto." });
   let license;
   res.setHeader("Cache-Control", "private, no-store, max-age=0");
   if (sessionId) {
@@ -613,6 +647,8 @@ async function download(req, res) {
 
 export default async function handler(req, res) {
   const action = getAction(req);
+  if (mercadoPagoSandbox() && !["mercadopago-checkout", "mercadopago-checkout-status", "download"].includes(action))
+    return json(res, 404, { message: "Rota não encontrada." });
   if (action === "readiness") {
     if (process.env.VERCEL_ENV !== "preview" || req.method !== "GET") return json(res,404,{message:"Rota não encontrada."});
     res.setHeader("Cache-Control","private, no-store");
