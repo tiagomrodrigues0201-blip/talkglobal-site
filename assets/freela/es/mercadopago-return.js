@@ -54,6 +54,7 @@
         status.textContent = 'Tu ebook y el kit en español ya están disponibles. Puedes volver a esta página para recuperar el acceso en este navegador.';
         download.href = url.pathname + url.search;
         download.dataset.ready = 'true'; download.removeAttribute('aria-disabled');
+        window.talkglobalMetaFreela?.purchase(result).catch(() => {});
         trackPurchase(result); running = false; return;
       }
       if (['rejected', 'cancelled', 'refunded', 'charged_back'].includes(result.status)) {
