@@ -231,6 +231,14 @@
     {"src": "/assets/zenkai\\.png", "status": 308, "headers": {"Location": "/public/studios/zenkai.png"}},
     {"src": "/public/studios/talkglobal-studios-mark\\.png", "status": 308, "headers": {"Location": "/public/studios/hesidio-logo-site.png"}},
     {
+      "src": "/cinehelion/?",
+      "dest": "/cinehelion/index.html"
+    },
+    {
+      "src": "/es/cinehelion/?",
+      "dest": "/es/cinehelion/index.html"
+    },
+    {
       "handle": "filesystem"
     },
     {
